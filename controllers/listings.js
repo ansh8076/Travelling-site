@@ -1,14 +1,13 @@
 const Listing = require('../Models/listing.js');
 
 module.exports.index = async (req, res) => {
-    const search = (req.query.search || "").trim();
+    const search = (req.query.search || "").trim().slice(0, 100);
     let allListings;
 
     if (search) {
-        const escapedSearch = search.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\module.exports.index = async (req, res) => {
-    const allListings = await Listing.find();
-    res.render("./listings/index.ejs", { allListings });
-};");
+        const escapedSearch = [...search]
+            .map((char) => "\\.^$*+?()[]{}|".includes(char) ? `\\${char}` : char)
+            .join("");
         const searchRegex = new RegExp(escapedSearch, "i");
         allListings = await Listing.find({
             $or: [
@@ -24,7 +23,6 @@ module.exports.index = async (req, res) => {
 
     res.render("./listings/index.ejs", { allListings, searchQuery: search });
 };
-
 module.exports.renderNewForm = (req, res) => {
     //checks if the current user is logged in or not
     res.render("./listings/new.ejs");

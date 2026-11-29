@@ -3,27 +3,7 @@
 <section class="yumzo-intro">
   <p class="eyebrow">A little joy on every plate</p>
   <h1>Good food. <span>Good mood.</span></h1>
-  <p class="intro-copy">Find something delicious to fall in love with.</p>
-</section>
-
-<section class="menu-toolbar" aria-label="Menu categories">
-  <div id="filters" class="yumzo-categories">
-    <div class="filter"><i class="fa-solid fa-fire"></i><span>Trending</span></div>
-    <div class="filter"><i class="fa-solid fa-bowl-food"></i><span>Indian</span></div>
-    <div class="filter"><i class="fa-solid fa-pizza-slice"></i><span>Pizza</span></div>
-    <div class="filter"><i class="fa-solid fa-burger"></i><span>Burgers</span></div>
-    <div class="filter"><i class="fa-solid fa-fish"></i><span>Seafood</span></div>
-    <div class="filter"><i class="fa-solid fa-utensils"></i><span>Asian</span></div>
-    <div class="filter"><i class="fa-solid fa-cookie-bite"></i><span>Desserts</span></div>
-    <div class="filter"><i class="fa-solid fa-carrot"></i><span>Healthy</span></div>
-  </div>
-
-  <div class="tax-switch">
-    <div class="form-check form-switch form-check-reverse">
-      <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-      <label class="form-check-label" for="flexSwitchCheckDefault">Show price with tax</label>
-    </div>
-  </div>
+  <p class="intro-copy">Discover delicious dishes and find your next favourite.</p>
 </section>
 
 <section class="menu-section">
@@ -35,32 +15,31 @@
     <span class="menu-count"><%= allListings.length %> dishes</span>
   </div>
 
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
-    <% for (let listing of allListings) { %>
-      <div class="col">
-        <a href="/listings/<%= listing._id %>" class="listinglink">
-          <article class="card listing-card h-100">
-            <div class="listing-image-wrap">
-              <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85' %>" class="card-img-top" alt="<%= listing.title %>">
-            </div>
-            <div class="card-body">
-              <h3 class="card-title"><%= listing.title %></h3>
-              <p class="card-text"><span class="price">₹<%= Number(listing.price || 0).toLocaleString("en-IN") %></span><span class="tax"> +18% GST</span></p>
-            </div>
-          </article>
-        </a>
-      </div>
-    <% } %>
-  </div>
+  <% if (allListings.length === 0) { %>
+    <div class="empty-menu">
+      <h3>Your menu is waiting</h3>
+      <p>There are no dishes to display yet.</p>
+      <% if (currUser) { %>
+        <a href="/listings/new" class="btn yumzo-primary-btn">Add a dish</a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+      <% for (let listing of allListings) { %>
+        <div class="col">
+          <a href="/listings/<%= listing._id %>" class="listinglink">
+            <article class="card listing-card h-100">
+              <div class="listing-image-wrap">
+                <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85' %>" class="card-img-top" alt="<%= listing.title %>">
+              </div>
+              <div class="card-body">
+                <h3 class="card-title"><%= listing.title %></h3>
+                <p class="card-text"><span class="price">₹<%= Number(listing.price || 0).toLocaleString("en-IN") %></span></p>
+              </div>
+            </article>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
 </section>
-
-<script>
-  const taxToggle = document.getElementById("flexSwitchCheckDefault");
-  if (taxToggle) {
-    taxToggle.addEventListener("change", () => {
-      document.querySelectorAll(".tax").forEach((info) => {
-        info.style.display = taxToggle.checked ? "inline" : "none";
-      });
-    });
-  }
-</script>

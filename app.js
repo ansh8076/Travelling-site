@@ -22,12 +22,6 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./Models/user.js");
 
-main().then(() => {
-    console.log("Connected to MongoDB");
-}).catch((err) => {
-    console.error("Database connection error:", err);
-});
-
 async function main() {
     if (!dbUrl) {
         throw new Error("ATLASDB_URL is missing. Add it to your environment variables.");
@@ -100,6 +94,12 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 8080;
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Yumzo server is listening on port ${PORT}`);
+main().then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Yumzo server is listening on port ${PORT}`);
+    });
+}).catch((err) => {
+    console.error("Database connection error:", err);
+    process.exit(1);
 });

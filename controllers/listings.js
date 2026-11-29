@@ -6,7 +6,7 @@ module.exports.index = async (req, res) => {
 
     if (search) {
         const escapedSearch = [...search]
-            .map((char) => "\\.^$*+?()[]{}|".includes(char) ? `\\${char}` : char)
+            .map((char) => char === "\\" || ".^$*+?()[]{}|".includes(char) ? "\\" + char : char)
             .join("");
         const searchRegex = new RegExp(escapedSearch, "i");
         allListings = await Listing.find({

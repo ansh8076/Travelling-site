@@ -1,64 +1,35 @@
-<style>
-  .btn-search{
-    background-color: #fe424d;
-    color: #fff;
-    border-radius: 20px;
-    padding : 0 1rem 0 1rem;
-  }
-  .btn-search:hover{
-    background-color: #fe424d;
-    color: #fff;
-  }
-  .btn-search i{
-    display: inline;
-    margin-right: 0.5rem;
-  }
-  .srch-btn{
-    border-radius: 20px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
-    font-size: 1rem;
-  }
-  .navbar{
-    height: 5rem; 
-    display: flex;
-    align-items: center;
-    padding: 10px 20px;
-}
-  .yumzoLogo {
-    width: 50px;  /* Adjust the size as needed */
-     height: auto;
-     margin-right: 15px;  
-}
-</style>
+<nav class="navbar navbar-expand-lg sticky-top yumzo-navbar">
+  <div class="container-fluid yumzo-nav-inner">
+    <a class="navbar-brand yumzo-brand" href="/listings" aria-label="Yumzo home">
+      <img src="https://res.cloudinary.com/drqywg2wl/image/upload/c_thumb,w_200,g_face/v1741188830/logo_fsbeeq.jpg" alt="Yumzo logo" class="yumzo-logo">
+      <span>yumzo<span class="brand-period">.</span></span>
+    </a>
 
-
-
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
-    <!-- <a class="navbar-brand" href="/listings"></a> -->
-      <img src="https://res.cloudinary.com/drqywg2wl/image/upload/c_thumb,w_200,g_face/v1741188830/logo_fsbeeq.jpg" alt="" class="yumzoLogo">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
+      <div class="navbar-nav me-auto ms-lg-4">
+        <a class="nav-link" href="/listings">Explore menu</a>
       </div>
-      <div class="navbar-nav ms-auto">
-        <form class="d-flex" role="search">
-          <input class="form-control me-2 srch-btn" type="search" placeholder="Search foods">
-          <button class="btn btn-outline btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-        </form>
-      </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new"><b>Suggest some dishes?</b></a>
-        <%if( !currUser ) { %>
-          <a class="nav-link" href="/signup"><b>SignUp</b></a>
-          <a class="nav-link" href="/login"><b>LogIn</b></a>
-          <% }%>
-            <%if(currUser) { %>
-              <a class="nav-link" href="/logout">LogOut</a>
-              <% }%>
+
+      <form class="d-flex yumzo-search" role="search">
+        <input class="form-control" type="search" placeholder="Search dishes" aria-label="Search dishes">
+        <button class="btn yumzo-search-btn" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <div class="navbar-nav ms-lg-4 align-items-lg-center yumzo-account-nav">
+        <a class="nav-link add-dish-link" href="/listings/new">Add a dish</a>
+        <% if (!currUser) { %>
+          <a class="nav-link" href="/signup">Sign up</a>
+          <a class="nav-link login-link" href="/login">Log in</a>
+        <% } %>
+        <% if (currUser) { %>
+          <a class="nav-link" href="/logout">Log out</a>
+        <% } %>
       </div>
     </div>
   </div>

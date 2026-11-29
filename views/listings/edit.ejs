@@ -19,7 +19,11 @@
 
     <div class="mb-3">
       <label class="form-label">Current photo</label>
-      <div><img src="<%= originalImageUrl %>" class="edit-preview-image" alt="Current dish"></div>
+      <div><% if (originalImageUrl) { %>
+        <img src="<%= originalImageUrl %>" class="edit-preview-image" alt="Current dish">
+        <% } else { %>
+        <p class="text-muted">No photo uploaded yet.</p>
+        <% } %></div>
     </div>
 
     <div class="mb-3">

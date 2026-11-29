@@ -1,17 +1,24 @@
 {
-    "engines":{
-      "node" : "20.14.0"
-    },
-  "name": "major-project",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "engines": {
+    "node": "20.x"
   },
-  "keywords": [],
+  "name": "yumzo",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node scripts/check.js"
+  },
+  "keywords": [
+    "yumzo",
+    "food",
+    "express",
+    "mongodb"
+  ],
   "author": "Ansh",
   "license": "ISC",
-  "description": "This is my major project",
+  "description": "Yumzo food discovery website",
   "dependencies": {
     "cloudinary": "^1.21.0",
     "connect-flash": "^0.1.1",

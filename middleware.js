@@ -25,8 +25,16 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 //For authorization fot listing updation
 module.exports.isOwner = async (req, res, next) => {
   let { id } = req.params;
+  if (!req.user) {
+    req.flash("error", "You must be logged in first!");
+    return res.redirect("/login");
+  }
   let listing = await Listing.findById(id);
-  if (!listing.owner.equals(res.locals.currUser._id)) {
+  if (!listing) {
+    req.flash("error", "Dish does not exist.");
+    return res.redirect("/listings");
+  }
+  if (!listing.owner || !listing.owner.equals(req.user._id)) {
     req.flash("error", "You must be the owner to perform operations.");
     return res.redirect(`/listings/${id}`);
   }
@@ -59,7 +67,7 @@ module.exports.validateReview = (req, res, next) => {
 module.exports.isReviewAuthor = async (req, res, next) => {
   let { id, reviewId } = req.params;
   let review = await Review.findById(reviewId);
-  if (!review.author.equals(res.locals.currUser._id)) {
+  if (!review || !review.author || !review.author.equals(req.user._id)) {
     req.flash("error", "You must be the author of this review to perform operations on it.");
     return res.redirect(`/listings/${id}`);
   }

@@ -1,26 +1,59 @@
 <% layout("/layouts/boiletplate") %>
 
-<section class="yumzo-intro">
-  <p class="eyebrow">A little joy on every plate</p>
-  <h1>Good food. <span>Good mood.</span></h1>
-  <p class="intro-copy">Discover delicious dishes and find your next favourite.</p>
+<section class="yumzo-hero">
+  <div class="yumzo-hero-copy">
+    <p class="eyebrow"><i class="fa-solid fa-sparkles me-1"></i> A little joy on every plate</p>
+    <h1>Find your next <span>favourite bite.</span></h1>
+    <p class="yumzo-hero-description">Explore delicious dishes, discover new cravings and share the food you love with the Yumzo community.</p>
+
+    <form class="yumzo-hero-search" action="/listings" method="GET" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="search" value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" placeholder="Try “pizza”, “pasta” or “Delhi”" aria-label="Search dishes">
+      <button type="submit">Find food</button>
+    </form>
+
+    <div class="yumzo-hero-note">
+      <span class="yumzo-note-icon"><i class="fa-solid fa-heart"></i></span>
+      <span>Good food brings people together.</span>
+    </div>
+  </div>
+
+  <div class="yumzo-hero-visual">
+    <div class="yumzo-hero-image-frame">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1100&q=88" alt="A colourful fresh food bowl">
+    </div>
+    <div class="yumzo-hero-sticker">
+      <span class="sticker-stars">✦ ✦ ✦</span>
+      <strong>Made for<br>food lovers</strong>
+    </div>
+    <span class="yumzo-hero-orbit orbit-one"></span>
+    <span class="yumzo-hero-orbit orbit-two"></span>
+  </div>
 </section>
 
-<section class="menu-section">
+<section class="menu-section" id="explore-menu">
   <div class="menu-heading">
     <div>
       <p class="eyebrow">Made to make you smile</p>
-      <h2>Explore the menu</h2>
+      <h2><%= searchQuery ? 'Search results' : 'Explore delicious dishes' %></h2>
+      <% if (searchQuery) { %>
+        <p class="yumzo-results-query">Showing matches for “<%= searchQuery %>”</p>
+      <% } else { %>
+        <p class="yumzo-section-copy">A handpicked mix of dishes waiting to be discovered.</p>
+      <% } %>
     </div>
-    <span class="menu-count"><%= allListings.length %> dishes</span>
+    <span class="menu-count"><%= allListings.length %> <%= allListings.length === 1 ? 'dish' : 'dishes' %></span>
   </div>
 
   <% if (allListings.length === 0) { %>
     <div class="empty-menu">
-      <h3>Your menu is waiting</h3>
-      <p>There are no dishes to display yet.</p>
-      <% if (currUser) { %>
-        <a href="/listings/new" class="btn yumzo-primary-btn">Add a dish</a>
+      <div class="empty-menu-icon"><i class="fa-solid fa-bowl-food"></i></div>
+      <h3><%= searchQuery ? 'No dishes found just yet' : 'Your menu is waiting' %></h3>
+      <p><%= searchQuery ? 'Try another dish name or clear your search to explore everything.' : 'There are no dishes to display yet. Be the first to add one!' %></p>
+      <% if (searchQuery) { %>
+        <a href="/listings" class="btn yumzo-primary-btn">Clear search</a>
+      <% } else if (currUser) { %>
+        <a href="/listings/new" class="btn yumzo-primary-btn">Add the first dish</a>
       <% } %>
     </div>
   <% } else { %>
@@ -30,11 +63,21 @@
           <a href="/listings/<%= listing._id %>" class="listinglink">
             <article class="card listing-card h-100">
               <div class="listing-image-wrap">
-                <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85' %>" class="card-img-top" alt="<%= listing.title %>">
+                <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85' %>" class="card-img-top" alt="<%= listing.title %>" loading="lazy">
+                <span class="listing-image-label">Yumzo pick</span>
               </div>
               <div class="card-body">
-                <h3 class="card-title"><%= listing.title %></h3>
-                <p class="card-text"><span class="price">₹<%= Number(listing.price || 0).toLocaleString("en-IN") %></span></p>
+                <div class="listing-card-topline">
+                  <h3 class="card-title"><%= listing.title %></h3>
+                  <span class="listing-card-heart" aria-hidden="true"><i class="fa-regular fa-heart"></i></span>
+                </div>
+                <% if (listing.location || listing.country) { %>
+                  <p class="listing-location"><i class="fa-solid fa-location-dot"></i> <%= [listing.location, listing.country].filter(Boolean).join(", ") %></p>
+                <% } %>
+                <div class="listing-card-footer">
+                  <span class="listing-card-caption">Worth a taste</span>
+                  <span class="price">₹<%= Number(listing.price || 0).toLocaleString("en-IN") %></span>
+                </div>
               </div>
             </article>
           </a>

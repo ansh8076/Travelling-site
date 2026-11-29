@@ -5,7 +5,6 @@ const { isLoggedIn, isOwner, validateListing } = require('../middleware.js');
 const listingController = require('../controllers/listings.js');
 const multer  = require('multer');
 const {storage} = require('../cloudConfig.js');
-const req = require('express/lib/request.js');
 const upload = multer({ storage });
 
 
@@ -17,10 +16,10 @@ router.route("/").get(wrapAsync(listingController.index)).post(isLoggedIn,upload
 router.get("/new", isLoggedIn, wrapAsync(listingController.renderNewForm));
 
 //show route Update route and delete route
-router.route("/:id").get(wrapAsync(listingController.showListings)).put(isLoggedIn, isOwner, upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
+router.route("/:id").get(wrapAsync(listingController.showListings)).put(isLoggedIn, wrapAsync(isOwner), upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
 
 //Edit route
-router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.renderEditForm));
+router.get("/:id/edit", isLoggedIn, wrapAsync(isOwner), wrapAsync(listingController.renderEditForm));
 
 
 module.exports = router;

@@ -10,6 +10,12 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const dbUrl = process.env.ATLASDB_URL;
+if (!dbUrl) {
+    throw new Error("ATLASDB_URL is missing. Add it to your environment variables.");
+}
+if (!process.env.SECRET) {
+    throw new Error("SECRET is missing. Add it to your environment variables.");
+}
 
 const listingsRouter = require("./Routes/listing.js");
 const reviewsRouter = require("./Routes/review.js");
@@ -23,9 +29,6 @@ const LocalStrategy = require("passport-local");
 const User = require("./Models/user.js");
 
 async function main() {
-    if (!dbUrl) {
-        throw new Error("ATLASDB_URL is missing. Add it to your environment variables.");
-    }
     await mongoose.connect(dbUrl);
 }
 

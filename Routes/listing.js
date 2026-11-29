@@ -17,10 +17,10 @@ router.route("/").get(wrapAsync(listingController.index)).post(isLoggedIn,upload
 router.get("/new", isLoggedIn, wrapAsync(listingController.renderNewForm));
 
 //show route Update route and delete route
-router.route("/:id").get(wrapAsync(listingController.showListings)).put(isOwner, isLoggedIn, upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete( isOwner, isLoggedIn, wrapAsync(listingController.destroyListing));
+router.route("/:id").get(wrapAsync(listingController.showListings)).put(isLoggedIn, isOwner, upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
 
 //Edit route
-router.get("/:id/edit", isOwner, isLoggedIn, wrapAsync(listingController.renderEditForm));
+router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.renderEditForm));
 
 
 module.exports = router;

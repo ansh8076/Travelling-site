@@ -13,22 +13,13 @@
       <div class="navbar-nav me-auto ms-lg-4">
         <a class="nav-link" href="/listings">Explore menu</a>
       </div>
-
-      <form class="d-flex yumzo-search" role="search">
-        <input class="form-control" type="search" placeholder="Search dishes" aria-label="Search dishes">
-        <button class="btn yumzo-search-btn" type="submit" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </form>
-
-      <div class="navbar-nav ms-lg-4 align-items-lg-center yumzo-account-nav">
-        <a class="nav-link add-dish-link" href="/listings/new">Add a dish</a>
-        <% if (!currUser) { %>
+      <div class="navbar-nav ms-lg-auto align-items-lg-center yumzo-account-nav">
+        <% if (currUser) { %>
+          <a class="nav-link add-dish-link" href="/listings/new">Add a dish</a>
+          <a class="nav-link" href="/logout">Log out</a>
+        <% } else { %>
           <a class="nav-link" href="/signup">Sign up</a>
           <a class="nav-link login-link" href="/login">Log in</a>
-        <% } %>
-        <% if (currUser) { %>
-          <a class="nav-link" href="/logout">Log out</a>
         <% } %>
       </div>
     </div>

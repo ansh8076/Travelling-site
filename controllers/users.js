@@ -4,7 +4,7 @@ module.exports.renderSignUpForm = (req, res) => {
     res.render("Users/signup.ejs");
 };
 
-module.exports.signUp = async (req, res) => {
+module.exports.signUp = async (req, res, next) => {
     try {
         let { username, email, password } = req.body;
         const newUser = new User({ email, username });
@@ -33,7 +33,7 @@ module.exports.login = async (req, res) => {
     res.redirect(redirectUrl);
 }
 
-module.exports.logOut = (req, res) => {
+module.exports.logOut = (req, res, next) => {
     req.logOut((err) => {
         if (err) {
             return next(err);

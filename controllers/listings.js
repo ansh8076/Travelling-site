@@ -46,14 +46,20 @@ module.exports.renderEditForm = async (req, res) => {
         req.flash("error", "Listing does not exist.");
         return res.redirect("/listings");
     }
-    let originalImageUrl = listing.image.url;
-    originalImageUrl = originalImageUrl.replace("/upload","/upload/h_100,w_250,e_blur:80");
+    let originalImageUrl = listing.image && listing.image.url ? listing.image.url : "";
+    if (originalImageUrl) {
+        originalImageUrl = originalImageUrl.replace("/upload", "/upload/h_100,w_250,e_blur:80");
+    }
     res.render("./listings/edit.ejs", { listing , originalImageUrl });
 };
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    if (!listing) {
+        req.flash("error", "Dish does not exist.");
+        return res.redirect("/listings");
+    }
 
     if(typeof req.file !== "undefined"){
         //for url and filename
@@ -69,7 +75,7 @@ module.exports.updateListing = async (req, res) => {
 
 module.exports.destroyListing = async (req, res) => {
     let { id } = req.params;
-    let deletedList = await Listing.findByIdAndDelete(id);
+    await Listing.findByIdAndDelete(id);
     req.flash("success", "Listing was Deleted.");
     res.redirect("/listings");
 };

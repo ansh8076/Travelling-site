@@ -1,5 +1,26 @@
 
 <style>
+
+#mainNavbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+
+    background: transparent;
+    border-bottom: 1px solid transparent;
+
+    transition: all 0.3s ease;
+}
+
+/* After scrolling */
+#mainNavbar.scrolled {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
   .btn-search {
     background-color: #fe424d;
     color: #fff;
@@ -41,7 +62,7 @@
   }
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<nav id="mainNavbar" class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
 
     <a class="navbar-brand" href="/listings">

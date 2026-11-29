@@ -1,41 +1,59 @@
-# Wanderlust - A Travelling Site
-Wanderlust is a dynamic and user-friendly web application designed to inspire and assist travelers in exploring and sharing amazing destinations. Whether you're planning your next adventure or looking to add your favorite travel spots, Wanderlust has got you covered.
+# Yumzo
 
-# Features
- - Destination Listings: View a variety of travel destinations with detailed descriptions and images.
+Yumzo is a food discovery website built with Node.js, Express, EJS, MongoDB and Bootstrap. It lets users browse dish listings, view dish details, create and manage their own listings, and leave reviews.
 
- - Add New Places: Registered users can add new travel destinations, including essential details like title, description, image, location, and price.
+## Existing functionality
 
- - Destination Listings: View a variety of travel destinations with detailed descriptions and images.
+- Browse food and dish listings
+- View individual dish details
+- User sign-up, login and logout
+- Create, edit and delete listings (with ownership checks)
+- Add and delete reviews with ratings
+- Upload dish images through Cloudinary
 
- - Add New Places: Registered users can add
+## Technology
 
-# Technologies Used
- - Frontend: HTML, CSS, Bootstrap, and EJS for templating.
+- **Frontend:** EJS, Bootstrap 5, CSS, JavaScript
+- **Backend:** Node.js and Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** Passport.js
+- **Image uploads:** Multer and Cloudinary
 
- - Backend: Node.js with Express.js framework.
+## Run locally
 
- - Database: MongoDB for storing destinations, user data, and reviews.
+1. Clone the repository.
+2. Install dependencies:
 
- - Authentication: Passport.js for secure authentication.
+   ```bash
+   npm install
+   ```
 
- - Image Handling: Multer for image uploads and Cloudinary for hosting.
+3. Create a `.env` file in the project root:
 
-# Current Status
-The project is currently under development. While several features are complete, some functionality remains to be implemented:
+   ```env
+   ATLASDB_URL=your_mongodb_connection_string
+   SECRET=your_session_secret
+   CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUD_API_KEY=your_cloudinary_api_key
+   CLOUD_API_SECRET=your_cloudinary_api_secret
+   ```
 
- - User profile management.
+4. Start the development server:
 
- - Enhanced review system with ratings.
+   ```bash
+   npm run dev
+   ```
 
- - Integration with third-party APIs for live travel data.
+5. Open `http://localhost:8080`.
 
-# Contact
-If you have any questions or suggestions, feel free to reach out:
+## Render deployment
 
- - Email: anshs9906@gmail.com
+- **Build command:** `npm install`
+- **Start command:** `npm start`
+- Add `ATLASDB_URL`, `SECRET`, `CLOUD_NAME`, `CLOUD_API_KEY` and `CLOUD_API_SECRET` as environment variables in Render.
 
- - GitHub: ansh8076
+The application listens on Render's assigned `PORT` environment variable.
 
-Happy Traveling with Wanderlust!
+## Notes
 
+This repository keeps its existing application scope and routes. The Yumzo update focuses on food-oriented presentation, wording and styling; it does not introduce new application features.

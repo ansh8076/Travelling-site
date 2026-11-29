@@ -78,7 +78,7 @@
         <% for (let review of listing.reviews) { %>
           <div class="col-md-6">
             <article class="review-card">
-              <h3>@<%= review.author.username.toLowerCase() %></h3>
+              <h3><%= review.author ? "@" + review.author.username.toLowerCase() : "Former user" %></h3>
               <p class="starability-result" data-rating="<%= review.rating %>"></p>
               <p><%= review.comment %></p>
               <% if (currUser && review.author._id.equals(currUser._id)) { %>

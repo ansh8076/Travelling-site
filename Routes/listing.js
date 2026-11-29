@@ -16,7 +16,7 @@ router.route("/").get(wrapAsync(listingController.index)).post(isLoggedIn,upload
 router.get("/new", isLoggedIn, wrapAsync(listingController.renderNewForm));
 
 //show route Update route and delete route
-router.route("/:id").get(wrapAsync(listingController.showListings)).put(isLoggedIn, wrapAsync(isOwner), upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
+router.route("/:id").get(wrapAsync(listingController.showListings)).put(isLoggedIn, wrapAsync(isOwner), upload.single('listing[image]'),validateListing, wrapAsync(listingController.updateListing)).delete(isLoggedIn, wrapAsync(isOwner), wrapAsync(listingController.destroyListing));
 
 //Edit route
 router.get("/:id/edit", isLoggedIn, wrapAsync(isOwner), wrapAsync(listingController.renderEditForm));

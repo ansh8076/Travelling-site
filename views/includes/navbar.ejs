@@ -1,65 +1,105 @@
+
 <style>
-  .btn-search{
+  .btn-search {
     background-color: #fe424d;
     color: #fff;
     border-radius: 20px;
-    padding : 0 1rem 0 1rem;
+    padding: 0 1rem;
   }
-  .btn-search:hover{
+
+  .btn-search:hover {
     background-color: #fe424d;
     color: #fff;
   }
-  .btn-search i{
-    display: inline;
+
+  .btn-search i {
     margin-right: 0.5rem;
   }
-  .srch-btn{
+
+  .srch-btn {
     border-radius: 20px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
+    padding: 0.5rem 1.5rem;
     font-size: 1rem;
   }
-  .navbar{
-    height: 5rem; 
+
+  .navbar {
+    min-height: 5rem;
     display: flex;
     align-items: center;
     padding: 10px 20px;
-}
+  }
+
   .yumzoLogo {
-    width: 50px;  /* Adjust the size as needed */
-     height: auto;
-     margin-right: 15px;  
-}
+    width: 50px;
+    height: auto;
+    margin-right: 15px;
+  }
+
+  .add-food-link {
+    color: #fe424d !important;
+    font-weight: 600;
+  }
 </style>
-
-
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
-    <!-- <a class="navbar-brand" href="/listings"></a> -->
-      <img src="https://res.cloudinary.com/drqywg2wl/image/upload/c_thumb,w_200,g_face/v1741188830/logo_fsbeeq.jpg" alt="" class="yumzoLogo">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+    <a class="navbar-brand" href="/listings">
+      <img
+        src="https://res.cloudinary.com/drqywg2wl/image/upload/c_thumb,w_200,g_face/v1741188830/logo_fsbeeq.jpg"
+        alt="Yumzo Logo"
+        class="yumzoLogo"
+      >
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
       <div class="navbar-nav">
         <a class="nav-link" href="/listings">Explore</a>
       </div>
+
       <div class="navbar-nav ms-auto">
         <form class="d-flex" role="search">
-          <input class="form-control me-2 srch-btn" type="search" placeholder="Search foods">
-          <button class="btn btn-outline btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+          <input
+            class="form-control me-2 srch-btn"
+            type="search"
+            placeholder="Search foods"
+          >
+          <button class="btn btn-search" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+          </button>
         </form>
       </div>
+
       <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new"><b>Suggest some dishes?</b></a>
-        <%if( !currUser ) { %>
-          <a class="nav-link" href="/signup"><b>SignUp</b></a>
-          <a class="nav-link" href="/login"><b>LogIn</b></a>
-          <% }%>
-            <%if(currUser) { %>
-              <a class="nav-link" href="/logout">LogOut</a>
-              <% }%>
+
+        <% if (currUser) { %>
+          <a class="nav-link add-food-link" href="/listings/new">
+            + Add Food
+          </a>
+
+          <a class="nav-link" href="/logout">LogOut</a>
+
+        <% } else { %>
+          <a class="nav-link" href="/signup">SignUp</a>
+          <a class="nav-link" href="/login">LogIn</a>
+        <% } %>
+
       </div>
+
     </div>
   </div>
 </nav>
